@@ -1,0 +1,24 @@
+name: Deploy Clinica Dra Julia Melo
+
+on:
+  push:
+    branches:
+      - main  # Ou a sua branch padrão (master)
+
+env:
+  # Esta linha remove o aviso de depreciação do Node.js 20
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Upload do site como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-estetica
+          path: index.html # Caminho para o seu arquivo único do site
